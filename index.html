@@ -68,6 +68,17 @@
     .hint{font-size:12.5px;color:var(--ink-soft);margin:14px 2px 0;line-height:1.6}
     .hint strong{color:var(--ink)}
 
+    /* ---------- 수업 만족도 평가 설문 안내 ---------- */
+    .survey-card{
+      margin-top:16px;padding:18px 16px 16px;border-radius:14px;
+      background:var(--green-soft);border:1px solid #cfe3d9;
+    }
+    .survey-card .survey-title{font-size:15px;font-weight:800;color:var(--green);margin:0 0 6px;letter-spacing:-.01em}
+    .survey-card .survey-desc{margin:0 0 14px;font-size:13px;color:var(--ink-soft);line-height:1.6}
+    .survey-card .survey-btn{display:block;text-align:center;text-decoration:none}
+    .survey-card .survey-after{margin:12px 0 0;font-size:12.8px;color:var(--ink);text-align:center;font-weight:600}
+    .survey-card .survey-after b{color:var(--green)}
+
     .notice{
       margin-top:18px;padding:16px 18px;border-radius:14px;background:#fbf7ee;
       border:1px solid var(--line-soft);font-size:12.8px;color:var(--ink-soft);line-height:1.7;
@@ -219,6 +230,8 @@
         <button class="btn" type="submit" id="btn-login">내 성적 확인하기</button>
         <div class="msg" id="login-msg" role="alert"></div>
       </form>
+
+      <div id="survey-card" class="survey-card hidden" role="region" aria-label="수업 만족도 평가 설문 안내"></div>
       <p class="hint" id="login-hint">
         학번과 이름이 모두 일치해야 조회됩니다. 성적·채점 근거는 <strong>본인 것만</strong> 표시되며,
         다른 사람의 성적은 보이지 않습니다.
@@ -255,7 +268,7 @@
     requirePin: false,
     period: "2026-12-30(수) 17:00까지",
     contact: "사이버캠퍼스 강의실 메시지(담당 교수)",
-    stamp: "2026-12-16 유레카 저장값",
+    stamp: "2026-12-17 유레카 저장값",
     gradeScale: "A+ 95점 이상 · A0 90~94점 · A- 80~89점"
   };
 
@@ -537,7 +550,27 @@
   }
 
   /* ---------------- 동작 ---------------- */
+  /* ---------------- 수업 만족도 평가 설문 안내 ---------------- */
+  function hideSurveyCard() {
+    var card = $("survey-card");
+    if (card) card.classList.toggle("hidden", true);
+  }
+
+  function showSurveyCard(res) {
+    var card = $("survey-card");
+    if (!card) return;
+    var url = (res && res.surveyUrl) || "";
+    var title = (res && res.message) || "수업 만족도 평가 설문을 먼저 완료해 주세요.";
+    card.innerHTML =
+      '<div class="survey-title">' + esc(title) + "</div>" +
+      '<p class="survey-desc">응답 내용은 성적에 어떠한 영향도 미치지 않으며, 설문을 제출하시면 성적 조회가 바로 열립니다.</p>' +
+      (url ? '<a class="btn survey-btn" id="btn-survey" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">수업 만족도 평가 설문 작성하기</a>' : "") +
+      '<p class="survey-after">설문 제출 후 <b>[성적 조회하기]</b> 버튼을 다시 눌러 주세요.</p>';
+    card.classList.toggle("hidden", false);
+  }
+
   function reset() {
+    hideSurveyCard();
     $("result-view").innerHTML = "";
     $("login-msg").textContent = "";
     $("login-form").reset();
@@ -553,6 +586,7 @@
     var msg = $("login-msg");
     msg.className = "msg";
     msg.textContent = "";
+    hideSurveyCard();
 
     if (!sid || !name) {
       msg.className = "msg error";
@@ -572,6 +606,13 @@
         $("btn-login").disabled = false;
         if (!res || !res.ok || !res.student) {
           show("login-view");
+          if (res && res.code === "SURVEY_REQUIRED") {
+            msg.className = "msg";
+            msg.textContent = "";
+            showSurveyCard(res);
+            return;
+          }
+          hideSurveyCard();
           msg.className = "msg error";
           msg.textContent = (res && res.message) ||
             "학번과 이름이 일치하는 성적을 찾지 못했습니다. 학번과 이름을 다시 확인해 주세요.";

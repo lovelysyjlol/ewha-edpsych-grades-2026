@@ -6,13 +6,14 @@
 ## 주소
 
 - https://lovelysyjlol.github.io/ewha-edpsych-grades-2026/
-- (Apps Script 화면으로 바로 열기: https://script.google.com/macros/s/AKfycbzKOaE5HXFaOSVn74ChGko7gHXSlMIjCCONaiN2X9mRimCsfC62VjyT4IpYikMs6Bkh/exec)
+- (Apps Script 화면으로 바로 열기: https://script.google.com/macros/s/AKfycby15EkheM2h1DMxRvydRAP8B1vJjPd4xI4-9KX-QHAJsL6VYt3YVMIG7-UN8O0XkQuu/exec)
 
 ## 사용 방법
 
 1. 위 주소를 연다.
 2. **학번**과 **이름**을 입력한다.
 3. 본인의 최종 성적(총점·등급)과 항목별(출석·참여 / 중간고사 / 과제물 / 기타 / 기말고사) 채점 근거가 표시된다.
+4. 처음 조회할 때는 **수업 만족도 평가 설문**을 먼저 작성한다. 설문을 마치고 다시 [성적 조회하기]를 누르면 성적이 열린다.
 
 - 성적 확인·이의신청: **2026-12-30(수) 17:00까지**
 - 문의: 사이버캠퍼스 강의실 메시지(담당 교수)
